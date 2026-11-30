@@ -165,6 +165,7 @@ params! {
     quiet_hp_duck_scale:  i32 => 949;
     quiet_hp_cont1_scale: i32 => 980;
     quiet_hp_cont2_scale: i32 => 1080;
+    quiet_hp_cont4_scale: i32 => 1024;
 
     quiet_mcp_imp_threshold_base:  i32 => 2110;
     quiet_mcp_imp_threshold_scale: i32 => 2050;
@@ -255,6 +256,7 @@ params! {
     fp_hist_duck_scale:  i32 => 1125;
     fp_hist_cont1_scale: i32 => 980;
     fp_hist_cont2_scale: i32 => 1110;
+    fp_hist_cont4_scale: i32 => 1024;
 
     noisy_lmr_noisy_scale: i32 => 136;
     noisy_lmr_duck_scale:  i32 => 109;
@@ -263,6 +265,7 @@ params! {
     quiet_lmr_duck_scale:  i32 => 917;
     quiet_lmr_cont1_scale: i32 => 1001;
     quiet_lmr_cont2_scale: i32 => 1010;
+    quiet_lmr_cont4_scale: i32 => 1024;
 
     quiet_mp_quiet_scale:       i32 => 986;
     quiet_mp_duck_scale:        i32 => 982;
@@ -574,6 +577,7 @@ impl Params {
         history += thread.history.duck(board, mv) * Self::quiet_lmr_duck_scale();
         history += thread.history.cont1(board, indices, mv) * Self::quiet_lmr_cont1_scale();
         history += thread.history.cont2(board, indices, mv) * Self::quiet_lmr_cont2_scale();
+        history += thread.history.cont4(board, indices, mv) * Self::quiet_lmr_cont4_scale();
 
         history / 1024
     }
@@ -612,6 +616,7 @@ impl Params {
         history += thread.history.duck(board, mv) * Self::quiet_hp_duck_scale();
         history += thread.history.cont1(board, indices, mv) * Self::quiet_hp_cont1_scale();
         history += thread.history.cont2(board, indices, mv) * Self::quiet_hp_cont2_scale();
+        history += thread.history.cont4(board, indices, mv) * Self::quiet_hp_cont4_scale();
 
         history / 1024
     }
@@ -649,6 +654,7 @@ impl Params {
         history += thread.history.duck(board, mv) * Self::fp_hist_duck_scale();
         history += thread.history.cont1(board, indices, mv) * Self::fp_hist_cont1_scale();
         history += thread.history.cont2(board, indices, mv) * Self::fp_hist_cont2_scale();
+        history += thread.history.cont4(board, indices, mv) * Self::fp_hist_cont4_scale();
 
         history / 1024
     }
